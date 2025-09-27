@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    {% if producto.imagen %}
+        <img class="img-fluid" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+    {% else %}
+        <img class="img-fluid" src="http://placehold.it/500x500" alt="{{ producto.nombre }}">
+    {% endif %}
+  </div>
+  <div class="col-lg-8">
+    <h1>{{ producto.nombre }}</h1>
+    <p><strong>Precio:</strong> S/ {{ producto.precio }}</p>
+    <p><strong>Categoría:</strong> {{ producto.categoria.nombre }}</p>
+    <p><strong>Stock:</strong> {{ producto.stock }}</p>
+    <p><strong>Fecha de registro:</strong> {{ producto.pub_date }}</p>
+  </div>
+</div>
+{% endblock %}

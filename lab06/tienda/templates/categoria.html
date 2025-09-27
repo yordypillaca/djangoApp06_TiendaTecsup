@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="my-4">{{ categoria.nombre }}</h1>
+
+<div class="row">
+  {% for prod in producto_list %}
+  <div class="col-lg-4 col-md-6 mb-4">
+    <div class="card h-100">
+      <a href="{% url 'tienda:producto' prod.id %}">
+          {% if prod.imagen %}
+              <img class="card-img-top" src="{{ prod.imagen.url }}" alt="{{ prod.nombre }}">
+          {% else %}
+              <img class="card-img-top" src="http://placehold.it/700x400" alt="{{ prod.nombre }}">
+          {% endif %}
+      </a>
+      <div class="card-body">
+        <h4 class="card-title">
+          <a href="{% url 'tienda:producto' prod.id %}">{{prod.nombre}}</a>
+        </h4>
+        <h5>S/ {{prod.precio}}</h5>
+        <p class="card-text">Categoría: {{prod.categoria.nombre}}</p>
+      </div>
+      <div class="card-footer">
+        <small class="text-muted">&#9733; &#9733; &#9733; &#9733; &#9734;</small>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <p>No hay productos en esta categoría.</p>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}
